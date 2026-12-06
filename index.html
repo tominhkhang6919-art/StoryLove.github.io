@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>STORY LOVE — by TMK</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/heart-favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/menu.css" />
+  <link rel="stylesheet" href="css/game.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Global Transition Curtain -->
+    <div id="transition-curtain" class="transition-curtain hidden" aria-hidden="true">
+      <div class="curtain-content">
+        <div id="curtain-subtitle" class="curtain-subtitle"></div>
+        <div id="curtain-title" class="curtain-title"></div>
+      </div>
+    </div>
+
+    <!-- SCREEN 1: INTRO SCREEN -->
+    <section id="screen-intro" class="screen screen-intro active">
+      <canvas id="intro-particles" class="bg-canvas"></canvas>
+      <div class="intro-glow"></div>
+
+      <button id="btn-intro-audio" class="audio-pill" type="button" title="Bật / Tắt âm thanh">
+        <span class="audio-icon">🔊</span>
+        <span class="audio-label">Âm thanh: Bật</span>
+      </button>
+
+      <div class="intro-center">
+        <div class="intro-hearts" aria-hidden="true">
+          <span class="float-heart h1">♥</span>
+          <span class="float-heart h2">✦</span>
+          <span class="float-heart h3">♥</span>
+        </div>
+        <h1 class="game-logo">STORY LOVE</h1>
+        <p class="game-byline">by TMK</p>
+        <p class="game-tagline">Một câu chuyện tình yêu học đường đầy rung động</p>
+
+        <div class="intro-actions">
+          <button id="btn-start-game" class="btn btn-primary btn-glow" type="button">START GAME</button>
+          <button id="btn-continue-game" class="btn btn-secondary hidden" type="button">TIẾP TỤC CHƠI</button>
+          <div class="intro-sub-actions">
+            <button id="btn-load-from-intro" class="btn btn-ghost hidden" type="button">Tải lại tiến trình</button>
+            <button id="btn-intro-settings" class="btn btn-ghost" type="button">Cài đặt</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: CHARACTER SETUP -->
+    <section id="screen-setup" class="screen screen-setup">
+      <div class="setup-backdrop"></div>
+      <div class="setup-card">
+        <div class="setup-header">
+          <span class="setup-badge">Khởi đầu câu chuyện</span>
+          <h2>Thiết lập nhân vật</h2>
+          <p>Hãy tạo nên nhân vật của riêng bạn trước khi bước vào ngày tựu trường.</p>
+        </div>
+
+        <form id="setup-form" class="setup-form" novalidate>
+          <div class="setup-grid">
+            <div class="setup-fields">
+              <div class="field-group">
+                <label for="input-player-name">Tên nhân vật chính <span class="req">*</span></label>
+                <input id="input-player-name" type="text" maxlength="20" placeholder="Ví dụ: Minh Khoa hoặc Thảo Vy..." required />
+                <small id="setup-name-error" class="field-error hidden">Vui lòng nhập tên nhân vật của bạn.</small>
+              </div>
+
+              <div class="field-group">
+                <label>Giới tính nhân vật chính</label>
+                <div class="gender-selector">
+                  <button type="button" class="gender-btn active" data-gender="male">
+                    <span class="g-icon">♂</span>
+                    <span>Nam</span>
+                  </button>
+                  <button type="button" class="gender-btn" data-gender="female">
+                    <span class="g-icon">♀</span>
+                    <span>Nữ</span>
+                  </button>
+                </div>
+                <small id="gender-rule-hint" class="field-hint">Nhân vật chính là Nam → Người thương sẽ là Nữ.</small>
+              </div>
+
+              <div class="field-group">
+                <label for="input-lover-name">Tên người thương <span class="opt">(có thể chỉnh sửa)</span></label>
+                <input id="input-lover-name" type="text" maxlength="20" placeholder="Tên mặc định theo dữ liệu..." />
+                <small class="field-hint">Để trống nếu muốn giữ tên mặc định của cốt truyện.</small>
+              </div>
+            </div>
+
+            <div class="setup-preview">
+              <div class="preview-pair">
+                <div class="preview-card">
+                  <div id="preview-player-avatar" class="preview-avatar"></div>
+                  <div class="preview-role">Bạn</div>
+                  <div id="preview-player-label" class="preview-name">Nhân vật chính</div>
+                </div>
+                <div class="preview-heart">♥</div>
+                <div class="preview-card">
+                  <div id="preview-lover-avatar" class="preview-avatar"></div>
+                  <div class="preview-role">Người ấy</div>
+                  <div id="preview-lover-label" class="preview-name">Minh Anh</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="setup-footer">
+            <button id="btn-setup-back" class="btn btn-ghost" type="button">Quay lại</button>
+            <button id="btn-setup-confirm" class="btn btn-primary" type="submit">Xác nhận &amp; Bắt đầu</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: MAIN GAMEPLAY -->
+    <section id="screen-game" class="screen screen-game">
+      <!-- Top HUD -->
+      <header id="game-hud" class="game-hud">
+        <div class="hud-left">
+          <div class="chapter-pill">
+            <span id="hud-chapter-badge" class="chapter-num">CHƯƠNG 1</span>
+            <span id="hud-chapter-name" class="chapter-title">LÀM QUEN</span>
+          </div>
+          <div id="hud-location-pill" class="location-pill">
+            <span class="loc-dot"></span>
+            <span id="hud-location-name">Cổng trường</span>
+          </div>
+        </div>
+
+        <div class="hud-center">
+          <div id="hud-objective-pill" class="objective-pill">
+            <span class="obj-icon">✦</span>
+            <span id="hud-objective-text">Bước vào trường trong ngày nhận lớp</span>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <div id="hud-mood-indicator" class="mood-pill" title="Cảm xúc hiện tại">
+            <span id="hud-heart-icon">💗</span>
+            <span id="hud-mood-label">Rung động</span>
+          </div>
+          <button id="btn-hud-audio" class="icon-btn" type="button" title="Bật / Tắt âm thanh">🔊</button>
+          <button id="btn-hud-journal" class="icon-btn" type="button" title="Nhật ký">📖</button>
+          <button id="btn-hud-menu" class="icon-btn" type="button" title="Menu (Esc)">☰</button>
+        </div>
+      </header>
+
+      <!-- Game World Stage -->
+      <main id="game-stage" class="game-stage theme-ch1-morning">
+        <div id="map-viewport" class="map-viewport">
+          <div id="map-world" class="map-world">
+            <div id="map-backdrop" class="map-backdrop"></div>
+            <div id="map-props" class="map-props"></div>
+            <div id="map-entities" class="map-entities"></div>
+          </div>
+          <div id="lighting-overlay" class="lighting-overlay"></div>
+          <canvas id="weather-canvas" class="weather-canvas"></canvas>
+        </div>
+
+        <!-- CG / Special Illustration Overlay -->
+        <div id="cg-overlay" class="cg-overlay hidden">
+          <div id="cg-frame" class="cg-frame"></div>
+          <div id="cg-caption" class="cg-caption hidden"></div>
+        </div>
+
+        <!-- Flashback Album Overlay (Ch3) -->
+        <div id="flashback-overlay" class="flashback-overlay hidden">
+          <div class="flashback-album">
+            <div id="flashback-photo" class="flashback-photo"></div>
+            <p id="flashback-caption" class="flashback-caption"></p>
+            <span class="flashback-hint">Nhấn Space / Click để lật ký ức</span>
+          </div>
+        </div>
+
+        <!-- Interactive Prompt Badge -->
+        <div id="interact-prompt" class="interact-prompt hidden">
+          <span class="key-cap">E</span>
+          <span id="interact-label">Tương tác</span>
+        </div>
+
+        <!-- Controls Hint Bar (Desktop) -->
+        <div id="controls-hint" class="controls-hint">
+          <span><kbd>WASD</kbd> / <kbd>↑↓←→</kbd> Di chuyển</span>
+          <span><kbd>E</kbd> / <kbd>Enter</kbd> Tương tác</span>
+          <span><kbd>Space</kbd> Tiếp thoại</span>
+          <span><kbd>Esc</kbd> Menu</span>
+        </div>
+
+        <!-- Mobile Virtual Controls -->
+        <div id="mobile-controls" class="mobile-controls" aria-label="Điều khiển cảm ứng">
+          <div class="dpad">
+            <button type="button" class="dpad-btn dpad-up" data-dir="up" aria-label="Đi lên">▲</button>
+            <button type="button" class="dpad-btn dpad-left" data-dir="left" aria-label="Sang trái">◀</button>
+            <button type="button" class="dpad-btn dpad-right" data-dir="right" aria-label="Sang phải">▶</button>
+            <button type="button" class="dpad-btn dpad-down" data-dir="down" aria-label="Đi xuống">▼</button>
+          </div>
+          <button id="btn-mobile-interact" type="button" class="mobile-interact-btn">
+            <span>Tương tác</span>
+          </button>
+        </div>
+
+        <!-- Visual Novel Dialogue & Portraits Layer -->
+        <div id="vn-layer" class="vn-layer hidden">
+          <div id="vn-portraits" class="vn-portraits">
+            <div id="portrait-left" class="vn-portrait left hidden"></div>
+            <div id="portrait-right" class="vn-portrait right hidden"></div>
+          </div>
+
+          <div id="vn-choices" class="vn-choices hidden"></div>
+
+          <div id="vn-box" class="vn-box" role="button" tabindex="0">
+            <div id="vn-speaker" class="vn-speaker">Tên nhân vật</div>
+            <div id="vn-text" class="vn-text"></div>
+            <div id="vn-next-indicator" class="vn-next-indicator">▼</div>
+          </div>
+        </div>
+
+        <!-- Walking Dialogue Bar (lightweight bottom dialogue while exploring) -->
+        <div id="walk-dialogue-bar" class="walk-dialogue-bar hidden" role="button" tabindex="0">
+          <div id="walk-speaker" class="walk-speaker"></div>
+          <div id="walk-text" class="walk-text"></div>
+          <div class="walk-next">Space / Click ▶</div>
+        </div>
+
+        <!-- Mission Overlay Container -->
+        <div id="mission-overlay" class="mission-overlay hidden">
+          <div id="mission-card" class="mission-card"></div>
+        </div>
+      </main>
+    </section>
+
+    <!-- SCREEN 4: ENDING & FINAL MESSAGE -->
+    <section id="screen-ending" class="screen screen-ending">
+      <canvas id="ending-canvas" class="bg-canvas"></canvas>
+      <div id="ending-scene-wrap" class="ending-scene-wrap">
+        <div id="ending-visual" class="ending-visual"></div>
+        <div id="ending-title-banner" class="ending-title-banner"></div>
+        <button id="btn-to-final-message" class="btn btn-primary hidden" type="button">Đọc lời nhắn cuối</button>
+      </div>
+
+      <div id="final-message-wrap" class="final-message-wrap hidden">
+        <div class="final-message-card">
+          <div id="final-paragraphs" class="final-paragraphs"></div>
+          <div id="final-actions" class="final-actions hidden">
+            <button id="btn-replay-game" class="btn btn-primary" type="button">Chơi lại từ đầu</button>
+            <button id="btn-ending-home" class="btn btn-secondary" type="button">Quay về màn hình chính</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- IN-GAME MODALS (Menu / Journal / Memories / Settings / Save Notice) -->
+    <div id="modal-backdrop" class="modal-backdrop hidden">
+      <div id="modal-box" class="modal-box">
+        <div class="modal-header">
+          <h3 id="modal-title">Menu</h3>
+          <button id="btn-modal-close" class="modal-close" type="button" aria-label="Đóng">✕</button>
+        </div>
+        <div id="modal-body" class="modal-body"></div>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+  </div>
+
+  <!-- Ordered Classic Scripts (works on Live Server, static servers, and file://) -->
+  <script src="data/characters.js"></script>
+  <script src="data/chapters.js"></script>
+  <script src="data/dialogues.js"></script>
+  <script src="data/questions.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/svgArt.js"></script>
+  <script src="js/save.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/dialogue.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/missions.js"></script>
+  <script src="js/story.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,246 @@
+/* ==========================================================================
+   STORY LOVE — Core Design System & Theme Variables
+   Soft anime school romance aesthetic with emotional chapter lighting.
+   ========================================================================== */
+
+:root {
+  --pink-pastel: #f7b8c8;
+  --pink-deep: #d96b8a;
+  --sky-blue: #a8d8f0;
+  --cream-white: #fff9f4;
+  --lavender: #d8c7f0;
+  --leaf-green: #a9d6a5;
+  --sunset-orange: #f5a97f;
+  --slate-cool: #4f607d;
+  --night-indigo: #1a2136;
+
+  --text-main: #3b2e38;
+  --text-soft: #6f5f6c;
+  --text-light: #fdf9fb;
+
+  --glass-bg: rgba(255, 249, 244, 0.9);
+  --glass-border: rgba(236, 178, 198, 0.55);
+  --shadow-soft: 0 12px 34px rgba(59, 46, 56, 0.14);
+  --shadow-card: 0 18px 48px rgba(42, 30, 48, 0.22);
+
+  --font-sans: 'Be Vietnam Pro', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-serif: 'Playfair Display', Georgia, serif;
+
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 26px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  color: var(--text-main);
+  background: #18131d;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.app-shell {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.65s ease;
+}
+
+.screen.active {
+  opacity: 1;
+  pointer-events: auto;
+  z-index: 2;
+}
+
+.bg-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 26px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-family: var(--font-sans);
+  font-size: 0.96rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #f39ab3 0%, #df6b8d 100%);
+  color: #fff;
+  box-shadow: 0 8px 24px rgba(217, 107, 138, 0.36);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(217, 107, 138, 0.48);
+}
+
+.btn-secondary {
+  background: rgba(255, 249, 244, 0.92);
+  color: var(--pink-deep);
+  border-color: rgba(217, 107, 138, 0.38);
+  box-shadow: 0 6px 18px rgba(45, 30, 42, 0.12);
+}
+
+.btn-secondary:hover {
+  background: #fff;
+  transform: translateY(-2px);
+}
+
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.16);
+  color: var(--text-light);
+  border-color: rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(8px);
+}
+
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.26);
+}
+
+.btn-sm {
+  padding: 8px 16px;
+  font-size: 0.85rem;
+}
+
+.btn-glow {
+  animation: pulseGlow 2.8s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 8px 24px rgba(217, 107, 138, 0.38); }
+  50% { box-shadow: 0 10px 36px rgba(247, 184, 200, 0.72); }
+}
+
+/* Global Transition Curtain */
+.transition-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at center, #261b2d 0%, #120e17 100%);
+  color: var(--cream-white);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+}
+
+.transition-curtain.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.curtain-content {
+  text-align: center;
+  padding: 24px;
+  animation: curtainFadeUp 0.8s ease;
+}
+
+.curtain-subtitle {
+  font-size: 0.95rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--pink-pastel);
+  margin-bottom: 10px;
+}
+
+.curtain-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 700;
+  color: #fff9f4;
+  text-shadow: 0 4px 20px rgba(247, 184, 200, 0.35);
+}
+
+@keyframes curtainFadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Toast Notifications */
+.toast-container {
+  position: fixed;
+  top: 72px;
+  right: 20px;
+  z-index: 95;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.toast {
+  background: rgba(255, 249, 244, 0.95);
+  color: var(--text-main);
+  border: 1px solid var(--glass-border);
+  border-left: 4px solid var(--pink-deep);
+  border-radius: 12px;
+  padding: 10px 16px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(8px);
+  animation: toastIn 0.35s ease;
+}
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateX(22px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* Scrollbar styling inside modals */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(217, 107, 138, 0.38);
+  border-radius: 999px;
+}

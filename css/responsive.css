@@ -1,0 +1,141 @@
+/* ==========================================================================
+   STORY LOVE — Responsive & Touch Device Support
+   ========================================================================== */
+
+@media (max-width: 900px) {
+  .setup-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hud-center {
+    display: none;
+  }
+
+  .vn-portraits {
+    height: 200px;
+  }
+
+  .vn-portrait {
+    width: 155px;
+    height: 200px;
+  }
+}
+
+@media (max-width: 640px) {
+  .game-hud {
+    height: 50px;
+    padding: 0 10px;
+  }
+
+  .chapter-title,
+  .mood-pill span:last-child {
+    display: none;
+  }
+
+  .controls-hint {
+    display: none;
+  }
+
+  .vn-layer {
+    padding: 0 10px 10px;
+  }
+
+  .vn-box {
+    padding: 20px 16px 16px;
+    min-height: 118px;
+  }
+
+  .vn-text {
+    font-size: 0.94rem;
+  }
+
+  .vn-portraits {
+    height: 158px;
+  }
+
+  .vn-portrait {
+    width: 124px;
+    height: 158px;
+  }
+
+  .setup-card {
+    padding: 20px 18px;
+  }
+
+  .mission-card {
+    padding: 18px 16px;
+  }
+
+  .memory-grid-board {
+    gap: 7px;
+  }
+}
+
+/* Show virtual controls on coarse pointer (touch) or narrow screens */
+@media (hover: none) and (pointer: coarse), (max-width: 820px) {
+  .mobile-controls {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 14px;
+    z-index: 22;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: 0 16px;
+    pointer-events: none;
+  }
+
+  .mobile-controls.hidden-during-dialogue {
+    display: none !important;
+  }
+
+  .dpad {
+    pointer-events: auto;
+    display: grid;
+    grid-template-columns: 44px 44px 44px;
+    grid-template-rows: 44px 44px 44px;
+    gap: 4px;
+    opacity: 0.88;
+  }
+
+  .dpad-btn {
+    border-radius: 12px;
+    border: 1.5px solid rgba(255, 255, 255, 0.7);
+    background: rgba(255, 249, 244, 0.78);
+    color: var(--pink-deep);
+    font-size: 1rem;
+    font-weight: 700;
+    backdrop-filter: blur(6px);
+    touch-action: none;
+  }
+
+  .dpad-btn:active {
+    background: var(--pink-pastel);
+    color: #fff;
+  }
+
+  .dpad-up { grid-column: 2; grid-row: 1; }
+  .dpad-left { grid-column: 1; grid-row: 2; }
+  .dpad-right { grid-column: 3; grid-row: 2; }
+  .dpad-down { grid-column: 2; grid-row: 3; }
+
+  .mobile-interact-btn {
+    pointer-events: auto;
+    width: 78px;
+    height: 78px;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    background: linear-gradient(135deg, rgba(243, 154, 179, 0.92), rgba(217, 107, 138, 0.92));
+    color: #fff;
+    font-family: var(--font-sans);
+    font-size: 0.82rem;
+    font-weight: 700;
+    box-shadow: 0 8px 22px rgba(217, 107, 138, 0.4);
+    touch-action: manipulation;
+  }
+
+  .interact-prompt {
+    bottom: 108px;
+  }
+}
