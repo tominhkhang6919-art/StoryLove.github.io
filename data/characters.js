@@ -19,33 +19,33 @@
   // Toàn bộ lời thoại, quầy hàng, nhiệm vụ và câu hỏi Chương 4 đều tự động đọc từ biến này.
   Data.FAVORITE_FOOD = {
     id: 'fav_food',
-    name: 'Bánh mật ong hoa anh đào',
-    stallName: 'Quầy cô Tư (Cuối ngõ cây bàng)',
-    shortClue: 'vị ngọt dịu của mật ong, vỏ mềm thơm nhẹ',
-    vendorHint: 'Món đó dạo này hiếm lắm, chỉ có quầy nhỏ khuất sau gốc bàng phía đông bắc mới làm đúng vị thôi!'
+    name: 'Bánh tráng nướng',
+    stallName: 'Quầy cô Tư (Cạnh gốc cây xanh)',
+    shortClue: 'Vị giòn cay của vỏ bánh, vị thơm nhẹ của bơ và hành phi cùng với chút sốt tạo nên món ăn tuyệt vời!',
+    vendorHint: 'Món đó dạo này hot lắm, nơi quầy nhỏ cạnh gốc cây mới là ngon nhất!'
   };
 
   // Danh sách các món ăn khác tại khu ẩm thực gần cổng trường (dễ chỉnh sửa)
   Data.FOOD_STALLS = [
     {
       id: 'stall_1',
-      name: 'Quầy Trà Sữa Mùa Hạ',
+      name: 'Quán Trà Sữa Ocha',
       x: 190,
       y: 235,
       foodId: 'bubble_tea',
       foodName: 'Trà sữa trân châu đường đen',
       desc: 'Ly trà sữa mát lạnh béo ngậy, rất hợp ngày nắng.',
-      vendorLine: 'Ở đây cô bán trà sữa ngon nhất cổng trường nè con! Còn món {favoriteFood} hả? Hình như không phải ở đây đâu, thử hỏi thêm mấy quầy phía trong xem.'
+      vendorLine: 'Ở đây cô bán trà sữa ngon nhất gần trường nè con! Còn món {favoriteFood} hả? Hình như không phải ở đây đâu, thử hỏi thêm mấy quán khác xem.'
     },
     {
       id: 'stall_2',
-      name: 'Xe Bánh Tráng Nướng',
+      name: 'Quán trà chanh',
       x: 410,
       y: 225,
       foodId: 'rice_paper',
-      foodName: 'Bánh tráng nướng giòn cay',
-      desc: 'Thơm mùi hành phi và bơ, vị hơi cay nhẹ.',
-      vendorLine: 'Bánh tráng giòn rụm đây! Mà con tìm {favoriteFood} à? Nghe bác bán hàng góc bên kia nói hôm nay có một quầy khuất phía trên bên phải mới bán đấy.'
+      foodName: 'Trà chanh trường học',
+      desc: 'Món đồ uống ngon, rẻ lâu đời nơi trường học luôn được nhiều học sinh ghé đến.',
+      vendorLine: 'Trà chanh mát lạnh siuu ngon! Mà con tìm {favoriteFood} à? Nghe bác bán hàng góc bên kia nói hôm nay có một quầy bên trái mới bán đấy.'
     },
     {
       id: 'stall_3',
@@ -69,14 +69,14 @@
     },
     {
       id: 'stall_fav',
-      name: 'Quầy Nhỏ Dưới Tán Bàng',
+      name: 'Quầy Nhỏ Dưới Tán Cây',
       x: 790,
       y: 185,
       isTarget: true,
       foodId: 'fav_food',
       foodName: null, // Tự động lấy từ Data.FAVORITE_FOOD.name
-      desc: 'Một hộp bánh thơm dịu được gói giấy thủ công cẩn thận.',
-      vendorLine: 'A, con tìm đúng chỗ rồi! Đây là phần {favoriteFood} cuối cùng cô giữ lại đó.'
+      desc: 'Một hộp bánh thơm ngon, một món ăn hấp dẫn và vô cùng đặc biệt.',
+      vendorLine: 'A, con tìm đúng chỗ rồi! Đây là phần {favoriteFood} cuối cùng rồi đó.'
     }
   ];
 
@@ -102,9 +102,9 @@
         },
         {
           id: 'gift_cap',
-          name: 'Mũ lưỡi trai thể thao xanh đậm',
+          name: 'Mũ lưỡi trai cute hồng nhạt',
           tag: 'Phụ kiện',
-          desc: 'Mũ thể thao gọn nhẹ, thường dùng khi đi dã ngoại.',
+          desc: 'Mũ gọn nhẹ, thường dùng khi đi dã ngoại, đi chơi.',
           isCorrect: false
         },
         {
@@ -129,9 +129,9 @@
         },
         {
           id: 'gift_cap_m',
-          name: 'Mũ lưỡi trai thể thao đen',
+          name: 'Mũ lưỡi trai cute hồng nhạt',
           tag: 'Phụ kiện',
-          desc: 'Mũ thể thao cá tính năng động.',
+          desc: 'Mũ gọn nhẹ, thường dùng khi đi dã ngoại, đi chơi.',
           isCorrect: false
         },
         {

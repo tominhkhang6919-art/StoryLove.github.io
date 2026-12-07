@@ -107,12 +107,12 @@
     questions.push({
       question: `Trong ngày nhận lớp đầu tiên ở Chương 1, ${ctx.loverName} đã chủ động đổi chỗ để bạn được ngồi ở đâu?`,
       options: [
-        `Ngồi ngay phía dưới bàn của ${ctx.loverName}`,
         'Ngồi ở bàn đầu góc trái cách xa nhau hoàn toàn',
+        `Ngồi ngay phía dưới bàn của ${ctx.loverName}`,
         'Ngồi ở cuối lớp cạnh cửa sổ một mình',
         'Không cùng học chung một lớp'
       ],
-      correctIndex: 0
+      correctIndex: 1
     });
 
     // Câu 2: Món ăn yêu thích (dùng biến dữ liệu động + phản ánh đúng kết quả M1)
@@ -121,7 +121,7 @@
         question: `Ở Chương 1, bạn đã tìm mua đúng món ăn yêu thích nào mang về khiến ${ctx.loverName} rất vui?`,
         options: [
           favFoodName,
-          'Bánh tráng nướng giòn cay',
+          'Trà sữa trân châu đường đen',
           'Cá viên chiên sốt me',
           'Chè khúc bạch hạnh nhân'
         ],
@@ -145,12 +145,12 @@
       questions.push({
         question: `Sau bài kiểm tra tiếng Anh ở cuối Chương 1, hai bạn đã cùng nhau làm gì tại công viên?`,
         options: [
-          'Cùng ngồi dưới bầu trời đêm và ngắm pháo hoa rực rỡ',
           'Chỉ đứng trú mưa ở cổng trường rồi ra về',
           'Cả hai đều từ chối gặp nhau',
+          'Cùng nhau đi chơi và ngồi dưới bầu trời đêm',
           'Đi xem phim ở rạp trung tâm thương mại'
         ],
-        correctIndex: 0
+        correctIndex: 2
       });
     } else if (missions.ch1_food === 'success' || missions.ch1_quiz === 'success') {
       questions.push({

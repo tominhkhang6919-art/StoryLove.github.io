@@ -19,21 +19,21 @@
       id: 2,
       badge: 'CHƯƠNG 2',
       title: 'TÌM HIỂU',
-      subtitle: 'Những rung động gần hơn',
+      subtitle: 'Những rung động của tình yêu',
       memories: ['ch2_gift', 'ch2_reconcile']
     },
     3: {
       id: 3,
       badge: 'CHƯƠNG 3',
       title: 'RẠN NỨT',
-      subtitle: 'Khoảng lặng và những ngày mưa',
+      subtitle: 'Những vết nứt trong tình cảm',
       memories: ['ch3_memory_puzzle']
     },
     4: {
       id: 4,
       badge: 'CHƯƠNG 4',
       title: 'KẾT CỤC',
-      subtitle: 'Con phố mùa xuân năm ấy',
+      subtitle: 'Con phố mùa xuân và những lời nói',
       memories: ['ch4_ending']
     }
   };
@@ -44,56 +44,56 @@
       id: 'ch1_first_sight',
       chapter: 1,
       title: 'Ánh nhìn ngày nhận lớp',
-      desc: 'Khoảnh khắc vô tình bắt gặp một bóng hình giữa sân trường rợp nắng, và cái ngoái đầu ở chiếc bàn phía trên.',
+      desc: 'Khoảnh khắc vô tình bắt gặp một hình bóng, một nụ cười và ánh mắt vô tình chạm nhau với người ấy làm con tim tôi bồi hồi khó tả.',
       artType: 'classroom_first'
     },
     {
       id: 'ch1_study_sunset',
       chapter: 1,
       title: 'Buổi chiều ở lại học bài',
-      desc: 'Ánh nắng cam cuối ngày hắt qua khung cửa sổ lớp học, nơi hai đứa chia sẻ với nhau những ước mơ đầu đời.',
+      desc: 'Ánh nắng ban chiều xuyên qua khung cửa sổ, nơi hai đứa chia sẻ với nhau những ước mơ, hoài bão của tuổi trẻ.',
       artType: 'study_sunset'
     },
     {
       id: 'ch1_park_walk',
       chapter: 1,
-      title: 'Lối đi xanh ở công viên',
-      desc: 'Dạo bước dưới hàng cây công viên sau kỳ thi, dù bầu trời hôm ấy chẳng có pháo hoa.',
+      title: 'Lối đi ở công viên',
+      desc: 'Dạo bước dưới hàng cây công viên sau kỳ thi đầy mệt mỏi, với khoảng không gian yên tĩnh đến lạ.',
       artType: 'park_walk'
     },
     {
       id: 'ch1_fireworks',
       chapter: 1,
-      title: 'Đêm pháo hoa đầu tiên',
-      desc: 'Cùng đứng dưới bầu trời đêm rực sáng pháo hoa ở công viên mùa xuân — một ký ức không thể nào quên.',
+      title: 'Đêm pháo hoa khởi đầu',
+      desc: 'Cùng nhau đứng dưới bầu trời đêm rực sáng pháo hoa ở công viên — một ký ức không thể nào quên (Tôi sẽ nhớ mãi....).',
       artType: 'fireworks_couple'
     },
     {
       id: 'ch2_gift',
       chapter: 2,
-      title: 'Món quà vừa vặn trái tim',
-      desc: 'Khoảnh khắc người ấy mỉm cười rạng rỡ trong bộ trang phục bạn chọn, và cái nắm tay ấm áp đầu tiên.',
+      title: 'Món quà từ trái tim',
+      desc: 'Khoảnh khắc người ấy mỉm cười rạng rỡ trong bộ trang phục bạn chọn, và cái nắm tay ấm áp đầu tiên trong đời.',
       artType: 'gift_handhold'
     },
     {
       id: 'ch2_reconcile',
       chapter: 2,
       title: 'Sau cơn mưa tháng Ba',
-      desc: 'Khi cả hai chịu nói lời xin lỗi và thấu hiểu, cái nắm tay và nụ hôn khẽ khiến thế giới dịu lại.',
+      desc: 'Khi cả hai cùng nói lời xin lỗi và cho nhau sự thấu hiểu, cái nắm tay và nụ hôn khẽ khiến thế giới bên trong hai đứa dịu lại.',
       artType: 'reconcile_kiss'
     },
     {
       id: 'ch3_memory_puzzle',
       chapter: 3,
-      title: 'Ánh sáng hồng giữa đêm lạnh',
-      desc: 'Khi mọi mảnh ký ức được ghép lại trọn vẹn, một trái tim màu hồng đặc biệt lóe sáng mang theo tia hy vọng.',
+      title: 'Ánh sáng mới trong màn đêm',
+      desc: 'Khi mọi mảnh ký ức được ghép lại trọn vẹn, một trái tim màu hồng - một tình yêu nồng cháy mãnh liệt lóe sáng mang theo những hy vọng về một khởi đầu mới.',
       artType: 'pink_heart_hope'
     },
     {
       id: 'ch4_ending',
       chapter: 4,
       title: 'Con phố mùa xuân',
-      desc: 'Cuộc hội ngộ nơi câu chuyện từng rực rỡ nhất, và quyết định cho tương lai của cả hai.',
+      desc: 'Cuộc tái ngộ tại nơi câu chuyện từng rực rỡ nhất của tuổi thanh xuân, và quyết định cho tương lai của cả hai.',
       artType: 'spring_reunion'
     }
   ];
@@ -258,7 +258,7 @@
 
     park_ch1: {
       id: 'park_ch1',
-      name: 'Công viên nhiều cây xanh',
+      name: 'Công viên',
       theme: 'theme-ch1-night',
       weather: 'fireworks',
       spawn: { x: 160, y: 420 },
